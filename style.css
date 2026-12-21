@@ -283,3 +283,9 @@ details[open] summary::after{transform:rotate(45deg)}
 }
 @media (max-width:360px){.grid{grid-template-columns:1fr}.brand b{font-size:1rem;letter-spacing:.08em}.ms{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv,.js .hero h1 b,.js .hero .lead,.js .hero .btns,.js .hero .rule,.js .meta{opacity:1!important;transform:none!important}.js body{opacity:1}}
+
+.card.vid{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.card.vid .ph{aspect-ratio:16/9}
+.card.vid .ph::after{content:"Play"}
+.mo .box video{width:100%;height:100%;object-fit:contain}
+.mo .box:has(video),.mo .box:has(iframe){padding:0}

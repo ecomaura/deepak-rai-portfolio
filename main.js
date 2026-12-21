@@ -38,11 +38,12 @@ window.open('https://wa.me/'+N+'?text='+encodeURIComponent(m),'_blank','noopener
 if(!rm){var sp=d.querySelector('.spot');
 if(sp)sp.parentNode.addEventListener('pointermove',function(e){var r=this.getBoundingClientRect();sp.style.setProperty('--mx',e.clientX-r.left+'px');sp.style.setProperty('--my',e.clientY-r.top+'px')});
 d.querySelectorAll('.glow').forEach(function(g){g.addEventListener('pointermove',function(e){var r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')})})}
-/* showreel modal */
-var mo=d.getElementById('mo'),rb=d.querySelector('[data-video]'),last;
+/* video modal */
+var mo=d.getElementById('mo'),last;
 function closeM(){mo.classList.remove('open');mo.querySelector('.box').innerHTML='';if(last)last.focus()}
-if(mo&&rb){rb.addEventListener('click',function(){last=rb;var u=rb.dataset.video,bx=mo.querySelector('.box');
-bx.innerHTML=u?'<iframe src="'+u+'?autoplay=1" title="Showreel" allow="autoplay;fullscreen" allowfullscreen></iframe>':'<p>Showreel coming soon.</p>';mo.classList.add('open');mo.querySelector('button').focus()});
+if(mo){d.querySelectorAll('[data-video]').forEach(function(rb){rb.addEventListener('click',function(){last=rb;var u=rb.dataset.video,t=rb.dataset.title||'Video',bx=mo.querySelector('.box');
+bx.innerHTML=/\.mp4$/.test(u)?'<video src="'+u+'" controls autoplay playsinline></video>':'<iframe src="'+u+'?autoplay=1" allow="autoplay;fullscreen;encrypted-media;picture-in-picture" allowfullscreen></iframe>';
+bx.firstChild.title=t;mo.setAttribute('aria-label',t);mo.classList.add('open');mo.querySelector('button').focus()})});
 mo.addEventListener('click',function(e){if(e.target===mo||e.target.tagName==='BUTTON')closeM()});
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&mo.classList.contains('open'))closeM()})}
 var y=d.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
